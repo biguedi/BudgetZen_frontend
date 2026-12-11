@@ -1,0 +1,15 @@
+import { expect, test } from '@playwright/test'
+test.use({ colorScheme: 'dark' })
+test('bascule du thème sur l\'accueil', async ({ page }) => {
+  await page.goto('/')
+  const html = page.locator('html')
+  await expect(html).toHaveClass(/dark/)
+  await page.getByRole('button', { name: 'Passer en mode clair' }).click()
+  await expect(html).not.toHaveClass(/dark/)
+  await page.reload()
+  await expect(html).not.toHaveClass(/dark/)
+  await page.getByRole('button', { name: 'Passer en mode sombre' }).click()
+  await expect(html).toHaveClass(/dark/)
+  await page.goto('/login')
+  await expect(page.getByRole('button', { name: 'Passer en mode clair' })).toBeVisible()
+})

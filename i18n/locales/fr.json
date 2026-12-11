@@ -1,0 +1,47 @@
+{
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "transactions": "Transactions",
+    "accounts": "Comptes",
+    "categories": "Catégories",
+    "budgets": "Budgets",
+    "recurring": "Récurrences",
+    "goals": "Objectifs",
+    "reports": "Rapports",
+    "settings": "Paramètres",
+    "admin": "Administration",
+    "more": "Plus",
+    "logout": "Déconnexion",
+    "home": "Accueil"
+  },
+  "common": {
+    "add": "Ajouter",
+    "new_transaction": "Nouvelle transaction",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "search": "Rechercher",
+    "notifications": "Notifications",
+    "mark_all_read": "Tout marquer comme lu",
+    "no_notifications": "Aucune notification",
+    "theme_light": "Clair",
+    "theme_dark": "Sombre",
+    "theme_system": "Automatique",
+    "expense": "Dépense",
+    "income": "Revenu",
+    "transfer": "Virement"
+  },
+  "dashboard": {
+    "balance": "Solde total",
+    "expenses": "Dépenses du mois",
+    "income": "Revenus du mois",
+    "savings": "Épargne du mois",
+    "by_category": "Répartition des dépenses",
+    "evolution": "Évolution sur 12 mois",
+    "recent": "Dernières transactions",
+    "budgets": "État des budgets",
+    "upcoming": "Prochaines échéances",
+    "insights": "Analyses"
+  }
+}

@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+/* Mode sombre : stratégie « class » (8.4) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Polices */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Couleurs principales BudgetZen */
+  --color-leaf: #A2DB91;      /* vert clair */
+  --color-forest: #086313;    /* vert profond : couleur d'action */
+  --color-lavender: #B095CF;  /* lavande */
+  --color-plum: #250A45;      /* prune */
+  --color-teal: #3B7A77;      /* sarcelle */
+  --color-lagoon: #3B8080;    /* lagon */
+
+  /* Nuances dérivées de la couleur d'action */
+  --color-forest-50: #ECFDF5;
+  --color-forest-100: #DDF5D4;
+  --color-forest-200: #C2EBB4;
+  --color-forest-300: #A2DB91;
+  --color-forest-400: #5DB34C;
+  --color-forest-500: #2A8A27;
+  --color-forest-600: #086313;
+  --color-forest-700: #07520F;
+  --color-forest-800: #06410D;
+  --color-forest-900: #04300A;
+
+  --color-plum-50: #F6F2FB;
+  --color-plum-100: #ECE3F5;
+  --color-plum-200: #D8C8EB;
+  --color-plum-300: #B095CF;
+  --color-plum-400: #8E6CB6;
+  --color-plum-500: #6A4795;
+  --color-plum-600: #4C2B76;
+  --color-plum-700: #3A1B5E;
+  --color-plum-800: #2C1050;
+  --color-plum-900: #250A45;
+  --color-plum-950: #150526;
+
+  /* Surfaces sombres (teintées prune) */
+  --color-night: #0E0A17;
+  --color-night-card: #17111F;
+  --color-night-line: #2A2238;
+
+  --radius-xl: 0.875rem;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-slate-50 font-sans text-slate-900 antialiased dark:bg-night dark:text-slate-100;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  /* Focus visible (accessibilité 9.3) */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-forest-600 dark:outline-leaf;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    @apply cursor-pointer dark:invert;
+  }
+  ::selection {
+    @apply bg-leaf/60 text-plum;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-slate-200/80 bg-white shadow-sm shadow-slate-900/[0.03] dark:border-night-line dark:bg-night-card dark:shadow-none;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300;
+  }
+  .field {
+    @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400
+      transition focus:border-forest-600 focus:outline-none focus:ring-2 focus:ring-forest-600/20
+      disabled:cursor-not-allowed disabled:bg-slate-100
+      dark:border-night-line dark:bg-night dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-leaf dark:focus:ring-leaf/20;
+  }
+  .field-error {
+    @apply border-red-500 focus:border-red-500 focus:ring-red-500/20 dark:border-red-500;
+  }
+  .muted {
+    @apply text-slate-500 dark:text-slate-400;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+  .link {
+    @apply font-medium text-forest-600 underline-offset-4 hover:underline dark:text-leaf;
+  }
+}
+
+/* Barres de défilement discrètes */
+.scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { @apply rounded-full bg-slate-300 dark:bg-night-line; }
+
+/* Animations */
+@keyframes fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.animate-fade-up { animation: fade-up .25s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Pages de contenu (mentions, confidentialité) */
+.prose-bz h2 { @apply mt-8 mb-2 font-display text-xl font-bold; }
+.prose-bz p { @apply mb-3 leading-relaxed text-slate-700 dark:text-slate-300; }
+.prose-bz ul { @apply mb-3 list-disc space-y-1.5 pl-6 text-slate-700 dark:text-slate-300; }

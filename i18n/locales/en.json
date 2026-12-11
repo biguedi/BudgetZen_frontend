@@ -1,0 +1,47 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "transactions": "Transactions",
+    "accounts": "Accounts",
+    "categories": "Categories",
+    "budgets": "Budgets",
+    "recurring": "Recurring",
+    "goals": "Goals",
+    "reports": "Reports",
+    "settings": "Settings",
+    "admin": "Admin",
+    "more": "More",
+    "logout": "Log out",
+    "home": "Home"
+  },
+  "common": {
+    "add": "Add",
+    "new_transaction": "New transaction",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "search": "Search",
+    "notifications": "Notifications",
+    "mark_all_read": "Mark all as read",
+    "no_notifications": "No notifications",
+    "theme_light": "Light",
+    "theme_dark": "Dark",
+    "theme_system": "System",
+    "expense": "Expense",
+    "income": "Income",
+    "transfer": "Transfer"
+  },
+  "dashboard": {
+    "balance": "Total balance",
+    "expenses": "Expenses this month",
+    "income": "Income this month",
+    "savings": "Savings this month",
+    "by_category": "Spending by category",
+    "evolution": "Last 12 months",
+    "recent": "Recent transactions",
+    "budgets": "Budgets",
+    "upcoming": "Upcoming",
+    "insights": "Insights"
+  }
+}
